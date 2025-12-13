@@ -1,14 +1,21 @@
-public class Account {
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Account implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String username;
     private String password;
     private double balance;
-    private StringBuilder transactionHistory;
+    private List<String> transactionHistory;
 
     public Account(String username, String password, double balance) {
         this.username = username;
         this.password = password;
         this.balance = balance;
-        this.transactionHistory = new StringBuilder();
+        this.transactionHistory = new ArrayList<>();
+        addTransaction("Account created with initial balance: $" + balance);
     }
 
     public String getUsername() {
@@ -42,10 +49,18 @@ public class Account {
     }
 
     public synchronized void addTransaction(String transaction) {
-        transactionHistory.append(transaction).append("\n");
+        transactionHistory.add(transaction);
     }
 
     public synchronized String getTransactionHistory() {
-        return transactionHistory.toString();
+        StringBuilder sb = new StringBuilder();
+        for (String transaction : transactionHistory) {
+            sb.append(transaction).append("\n");
+        }
+        return sb.toString();
+    }
+
+    public synchronized List<String> getTransactionList() {
+        return new ArrayList<>(transactionHistory);
     }
 }
