@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="bankClient-deploy" basedir=".">
+    <target name="-run-deploy-nb" if="netbeans.home">
+        <nbdeploy clientUrlPart="${client.urlPart}" debugmode="false" forceRedeploy="${forceRedeploy}"/>
+    </target>
+    <target name="-run-deploy-cl"/>
+</project>
